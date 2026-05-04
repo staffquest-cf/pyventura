@@ -764,36 +764,36 @@
 <p class="section-title">🏆 I Tuoi Badge</p>
 <p class="section-sub">Completa le missioni per sbloccare premi esclusivi</p>
 <div class="achievements-section">
-  <div class="badges-grid">
-    <div class="badge-card earned">
+  <div class="badges-grid" id="badges-grid">
+    <div class="badge-card locked-badge" id="badge-1">
       <span class="badge-emoji">🐣</span>
       <div class="badge-name">Primo Passo</div>
     </div>
-    <div class="badge-card locked-badge">
+    <div class="badge-card locked-badge" id="badge-2">
       <span class="badge-emoji">⚡</span>
       <div class="badge-name">Velocista</div>
     </div>
-    <div class="badge-card locked-badge">
+    <div class="badge-card locked-badge" id="badge-3">
       <span class="badge-emoji">🧠</span>
       <div class="badge-name">Genio della Logica</div>
     </div>
-    <div class="badge-card locked-badge">
+    <div class="badge-card locked-badge" id="badge-4">
       <span class="badge-emoji">🔥</span>
-      <div class="badge-name">3 Giorni di Fila</div>
+      <div class="badge-name">A Metà Strada</div>
     </div>
-    <div class="badge-card locked-badge">
+    <div class="badge-card locked-badge" id="badge-5">
       <span class="badge-emoji">🎩</span>
       <div class="badge-name">Mago del Codice</div>
     </div>
-    <div class="badge-card locked-badge">
+    <div class="badge-card locked-badge" id="badge-6">
       <span class="badge-emoji">🌟</span>
-      <div class="badge-name">Stelle Perfette</div>
+      <div class="badge-name">Quasi Esperto</div>
     </div>
-    <div class="badge-card locked-badge">
+    <div class="badge-card locked-badge" id="badge-7">
       <span class="badge-emoji">🚀</span>
       <div class="badge-name">Corso Completato</div>
     </div>
-    <div class="badge-card locked-badge">
+    <div class="badge-card locked-badge" id="badge-8">
       <span class="badge-emoji">🐍</span>
       <div class="badge-name">Domatore di Serpenti</div>
     </div>
@@ -1077,6 +1077,312 @@ else:
   </div>
 </div>
 
+<!-- LESSON 5 -->
+<div class="lesson-detail" id="lesson-5">
+  <div class="detail-inner">
+    <div class="detail-top">
+      <button class="close-btn" onclick="closeLesson()">✕</button>
+      <div>
+        <div style="font-size:0.85rem;color:var(--text-muted);font-weight:800;margin-bottom:4px">LEZIONE 5 · 🔄</div>
+        <h2>I Loop: Ripeti All'Infinito!</h2>
+      </div>
+    </div>
+    <div class="concept-box">
+      🎯 <strong>Cosa imparerai:</strong> i <strong>loop</strong> fanno fare al computer le cose ripetitive al posto tuo! Con <strong>for</strong> ripeti un numero preciso di volte, con <strong>while</strong> ripeti finché una condizione è vera.
+    </div>
+    <div class="code-block">
+      <span class="code-label">Python</span>
+      <span class="comment"># FOR loop — conta da 1 a 5</span><br>
+      <span class="keyword">for</span> i <span class="keyword">in</span> <span class="func">range</span>(<span class="number">1</span>, <span class="number">6</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"Numero:"</span>, i)<br>
+      <br>
+      <span class="comment"># FOR loop su una lista di parole</span><br>
+      animali = [<span class="string">"cane"</span>, <span class="string">"gatto"</span>, <span class="string">"pappagallo"</span>]<br>
+      <span class="keyword">for</span> animale <span class="keyword">in</span> animali:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"Ho un"</span>, animale)<br>
+      <br>
+      <span class="comment"># WHILE loop — ripete finché la condizione è vera</span><br>
+      energia = <span class="number">3</span><br>
+      <span class="keyword">while</span> energia > <span class="number">0</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"⚡ Energia rimasta:"</span>, energia)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;energia -= <span class="number">1</span><br>
+      <span class="keyword">print</span>(<span class="string">"💀 Game Over!"</span>)<br>
+      <br>
+      <span class="output">Numero: 1</span><br>
+      <span class="output">Numero: 2 ...</span><br>
+      <span class="output">Ho un cane ...</span><br>
+      <span class="output">⚡ Energia rimasta: 3 ...</span><br>
+      <span class="output">💀 Game Over!</span>
+    </div>
+    <div class="concept-box">
+      💡 <strong>range(1, 6)</strong> genera i numeri da 1 a 5 (il 6 è escluso!). <strong>range(5)</strong> da 0 a 4.<br><br>
+      ⚠️ Con il <strong>while</strong> stai attento: se la condizione non diventa mai falsa, il loop va avanti per sempre! 🌀
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-title">🧩 Mini Quiz</div>
+      <div class="quiz-q">
+        Quante volte stampa qualcosa <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">for i in range(3)</code>?
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-5')">📌 2 volte (1 e 2)</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, true, 'feedback-5')">📌 3 volte (0, 1, 2)</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-5')">📌 4 volte (0, 1, 2, 3)</div>
+        </div>
+        <div class="quiz-feedback" id="feedback-5"></div>
+      </div>
+    </div>
+    <div class="try-editor">
+      <div class="try-title">✏️ La Tua Conta!</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;font-weight:600">Modifica il range e vedi cosa succede!</p>
+      <textarea id="editor-5">print("🚀 Conto alla rovescia:")
+for i in range(5, 0, -1):
+    print(i, "...")
+print("🎉 VIA!")</textarea>
+      <button class="run-btn" onclick="runCode(5)">▶ Esegui il Codice</button>
+      <div class="output-area" id="output-5"></div>
+    </div>
+    <button class="complete-btn" onclick="completeLesson(5)">✅ Missione Completata! +100 XP</button>
+  </div>
+</div>
+
+<!-- LESSON 6 -->
+<div class="lesson-detail" id="lesson-6">
+  <div class="detail-inner">
+    <div class="detail-top">
+      <button class="close-btn" onclick="closeLesson()">✕</button>
+      <div>
+        <div style="font-size:0.85rem;color:var(--text-muted);font-weight:800;margin-bottom:4px">LEZIONE 6 · 🎁</div>
+        <h2>Le Funzioni: Poteri Speciali</h2>
+      </div>
+    </div>
+    <div class="concept-box">
+      🎯 <strong>Cosa imparerai:</strong> una <strong>funzione</strong> è come una ricetta magica — la scrivi una volta e la usi quante volte vuoi! Si crea con <strong>def</strong> e si chiama per nome.
+    </div>
+    <div class="code-block">
+      <span class="code-label">Python</span>
+      <span class="comment"># Definisco la mia funzione</span><br>
+      <span class="keyword">def</span> <span class="func">saluta</span>(nome):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"Ciao,"</span>, nome + <span class="string">"! 👋"</span>)<br>
+      <br>
+      <span class="comment"># La chiamo quante volte voglio!</span><br>
+      <span class="func">saluta</span>(<span class="string">"Sofia"</span>)<br>
+      <span class="func">saluta</span>(<span class="string">"Marco"</span>)<br>
+      <span class="func">saluta</span>(<span class="string">"Mamma"</span>)<br>
+      <br>
+      <span class="comment"># Funzione che RESTITUISCE un valore</span><br>
+      <span class="keyword">def</span> <span class="func">moltiplica</span>(a, b):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> a * b<br>
+      <br>
+      risultato = <span class="func">moltiplica</span>(<span class="number">4</span>, <span class="number">7</span>)<br>
+      <span class="keyword">print</span>(<span class="string">"4 × 7 ="</span>, risultato)<br>
+      <br>
+      <span class="output">Ciao, Sofia! 👋</span><br>
+      <span class="output">Ciao, Marco! 👋</span><br>
+      <span class="output">Ciao, Mamma! 👋</span><br>
+      <span class="output">4 × 7 = 28</span>
+    </div>
+    <div class="concept-box">
+      💡 <strong>def</strong> = "define" (definisci). I valori tra parentesi si chiamano <strong>parametri</strong> — sono gli ingredienti della ricetta!<br><br>
+      <strong>return</strong> fa uscire un risultato dalla funzione, come una macchina che trasforma le cose. 🏭
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-title">🧩 Mini Quiz</div>
+      <div class="quiz-q">
+        Cosa fa la parola chiave <strong>return</strong> in una funzione?
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-6')">📌 Stampa il risultato a schermo</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, true, 'feedback-6')">📌 Restituisce un valore da usare dopo</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-6')">📌 Ripete la funzione</div>
+        </div>
+        <div class="quiz-feedback" id="feedback-6"></div>
+      </div>
+    </div>
+    <div class="try-editor">
+      <div class="try-title">✏️ La Tua Funzione!</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;font-weight:600">Cambia il nome e il messaggio — poi chiamala 3 volte con nomi diversi!</p>
+      <textarea id="editor-6">def presentati(nome, eta):
+    print("Mi chiamo", nome)
+    print("Ho", eta, "anni")
+    print("---")
+
+presentati("Luca", 11)
+presentati("Anna", 10)
+presentati("Giorgio", 12)</textarea>
+      <button class="run-btn" onclick="runCode(6)">▶ Esegui il Codice</button>
+      <div class="output-area" id="output-6"></div>
+    </div>
+    <button class="complete-btn" onclick="completeLesson(6)">✅ Missione Completata! +125 XP</button>
+  </div>
+</div>
+
+<!-- LESSON 7 -->
+<div class="lesson-detail" id="lesson-7">
+  <div class="detail-inner">
+    <div class="detail-top">
+      <button class="close-btn" onclick="closeLesson()">✕</button>
+      <div>
+        <div style="font-size:0.85rem;color:var(--text-muted);font-weight:800;margin-bottom:4px">LEZIONE 7 · 📋</div>
+        <h2>Le Liste: Collezioni di Oggetti</h2>
+      </div>
+    </div>
+    <div class="concept-box">
+      🎯 <strong>Cosa imparerai:</strong> una <strong>lista</strong> è come uno zaino dove puoi mettere tante cose insieme! Si crea con le <strong>parentesi quadre [ ]</strong> e puoi aggiungere, rimuovere e cercare elementi.
+    </div>
+    <div class="code-block">
+      <span class="code-label">Python</span>
+      <span class="comment"># Creo una lista di supereroi</span><br>
+      eroi = [<span class="string">"Spider-Man"</span>, <span class="string">"Batman"</span>, <span class="string">"Luffy"</span>]<br>
+      <br>
+      <span class="comment"># Accedo agli elementi (si conta da 0!)</span><br>
+      <span class="keyword">print</span>(eroi[<span class="number">0</span>])   <span class="comment">  # Spider-Man</span><br>
+      <span class="keyword">print</span>(eroi[<span class="number">2</span>])   <span class="comment">  # Luffy</span><br>
+      <br>
+      <span class="comment"># Aggiungo un eroe</span><br>
+      eroi.<span class="func">append</span>(<span class="string">"Naruto"</span>)<br>
+      <span class="keyword">print</span>(<span class="string">"Lista aggiornata:"</span>, eroi)<br>
+      <br>
+      <span class="comment"># Quanti eroi ho?</span><br>
+      <span class="keyword">print</span>(<span class="string">"Totale eroi:"</span>, <span class="func">len</span>(eroi))<br>
+      <br>
+      <span class="comment"># Ciclo su tutti gli eroi</span><br>
+      <span class="keyword">for</span> eroe <span class="keyword">in</span> eroi:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"💪"</span>, eroe)<br>
+      <br>
+      <span class="output">Spider-Man</span><br>
+      <span class="output">Luffy</span><br>
+      <span class="output">Lista aggiornata: ['Spider-Man', 'Batman', 'Luffy', 'Naruto']</span><br>
+      <span class="output">Totale eroi: 4</span><br>
+      <span class="output">💪 Spider-Man ...</span>
+    </div>
+    <div class="concept-box">
+      💡 In Python si conta da <strong>0</strong>, non da 1! Quindi il primo elemento è <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">lista[0]</code>, il secondo è <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">lista[1]</code>.<br><br>
+      <strong>.append()</strong> aggiunge in fondo · <strong>len()</strong> conta gli elementi · <strong>.remove()</strong> elimina un elemento 🗑️
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-title">🧩 Mini Quiz</div>
+      <div class="quiz-q">
+        Con la lista <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">frutti = ["mela", "pera", "banana"]</code>, cosa stampa <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">print(frutti[1])</code>?
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-7')">📌 mela</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, true, 'feedback-7')">📌 pera</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-7')">📌 banana</div>
+        </div>
+        <div class="quiz-feedback" id="feedback-7"></div>
+      </div>
+    </div>
+    <div class="try-editor">
+      <div class="try-title">✏️ La Tua Squadra!</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;font-weight:600">Crea la tua lista di personaggi preferiti e stampali tutti!</p>
+      <textarea id="editor-7">squadra = ["Mario", "Luigi", "Peach"]
+squadra.append("Yoshi")
+
+print("La mia squadra ha", len(squadra), "membri:")
+for membro in squadra:
+    print("⭐", membro)</textarea>
+      <button class="run-btn" onclick="runCode(7)">▶ Esegui il Codice</button>
+      <div class="output-area" id="output-7"></div>
+    </div>
+    <button class="complete-btn" onclick="completeLesson(7)">✅ Missione Completata! +125 XP</button>
+  </div>
+</div>
+
+<!-- LESSON 8 -->
+<div class="lesson-detail" id="lesson-8">
+  <div class="detail-inner">
+    <div class="detail-top">
+      <button class="close-btn" onclick="closeLesson()">✕</button>
+      <div>
+        <div style="font-size:0.85rem;color:var(--text-muted);font-weight:800;margin-bottom:4px">LEZIONE 8 · 🎮 FINALE</div>
+        <h2>Progetto Finale: Il Tuo Gioco!</h2>
+      </div>
+    </div>
+    <div class="concept-box">
+      🎯 <strong>Sei arrivato alla fine!</strong> Ora usi <em>tutto</em> quello che hai imparato — variabili, if/else, loop, funzioni e liste — per creare un vero <strong>gioco di avventura testuale</strong>! 🗡️
+    </div>
+    <div class="code-block">
+      <span class="code-label">Python — Gioco Completo</span>
+      <span class="comment"># 🎮 Il Dungeon di PyVentura</span><br>
+      <br>
+      <span class="keyword">def</span> <span class="func">mostra_stato</span>(eroe, vita, oro):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">f"⚔️  {eroe} | ❤️  Vita: {vita} | 💰 Oro: {oro}"</span>)<br>
+      <br>
+      <span class="comment"># Setup del gioco</span><br>
+      nome_eroe = <span class="string">"Dragolino"</span><br>
+      vita = <span class="number">10</span><br>
+      oro = <span class="number">0</span><br>
+      stanze = [<span class="string">"foresta"</span>, <span class="string">"grotta"</span>, <span class="string">"castello"</span>]<br>
+      <br>
+      <span class="keyword">print</span>(<span class="string">"🐉 Benvenuto nel Dungeon di PyVentura!"</span>)<br>
+      <br>
+      <span class="keyword">for</span> stanza <span class="keyword">in</span> stanze:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">f"\n📍 Sei nella {stanza}..."</span>)<br>
+      <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> stanza == <span class="string">"foresta"</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"Trovi un goblin! Lo sconfiggi e guadagni 5 oro 💰"</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;oro += <span class="number">5</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">elif</span> stanza == <span class="string">"grotta"</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"Un pipistrello ti attacca! Perdi 2 vita 💔"</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vita -= <span class="number">2</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">else</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"Hai trovato il tesoro del drago! +10 oro 👑"</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;oro += <span class="number">10</span><br>
+      <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="func">mostra_stato</span>(nome_eroe, vita, oro)<br>
+      <br>
+      <span class="keyword">print</span>(<span class="string">"\n🏆 FINE! Hai completato il dungeon!"</span>)<br>
+      <span class="keyword">if</span> oro >= <span class="number">15</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"🌟 SEI UN LEGGENDA!"</span>)<br>
+    </div>
+    <div class="concept-box">
+      🧠 <strong>Hai usato tutto:</strong> variabili <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">vita, oro</code> · lista <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">stanze</code> · loop <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">for</code> · decisioni <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">if/elif/else</code> · funzione <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">mostra_stato()</code> · f-string!<br><br>
+      Sei ufficialmente un <strong>Programmatore Python</strong>! 🐍🎓
+    </div>
+    <div class="quiz-section">
+      <div class="quiz-title">🧩 Domanda Finale</div>
+      <div class="quiz-q">
+        Nel gioco qui sopra, quanto oro ha l'eroe alla fine?
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-8')">📌 5 oro</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-8')">📌 10 oro</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, true, 'feedback-8')">📌 15 oro (5 + 10)</div>
+        </div>
+        <div class="quiz-feedback" id="feedback-8"></div>
+      </div>
+    </div>
+    <div class="try-editor">
+      <div class="try-title">✏️ Personalizza il Tuo Gioco!</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;font-weight:600">Cambia il nome dell'eroe, aggiungi una stanza, modifica i premi!</p>
+      <textarea id="editor-8">def mostra_stato(eroe, vita, oro):
+    print(eroe, "| Vita:", vita, "| Oro:", oro)
+
+nome_eroe = "SuperEroe"
+vita = 10
+oro = 0
+stanze = ["foresta", "grotta", "castello"]
+
+print("Benvenuto nel Dungeon!")
+for stanza in stanze:
+    print("Sei nella", stanza)
+    if stanza == "foresta":
+        oro += 5
+        print("Guadagni 5 oro!")
+    elif stanza == "grotta":
+        vita -= 2
+        print("Perdi 2 vita!")
+    else:
+        oro += 10
+        print("Tesoro! +10 oro!")
+    mostra_stato(nome_eroe, vita, oro)
+
+print("Fine! Oro totale:", oro)</textarea>
+      <button class="run-btn" onclick="runCode(8)">▶ Esegui il Codice</button>
+      <div class="output-area" id="output-8"></div>
+    </div>
+    <button class="complete-btn" onclick="completeLesson(8)" style="background:linear-gradient(135deg,#F59E0B,#EC4899,#7C3AED)">
+      🏆 COMPLETA IL CORSO! +200 XP 🎓
+    </button>
+  </div>
+</div>
+
 <!-- CONFETTI -->
 <div class="confetti-wrap" id="confetti"></div>
 
@@ -1128,127 +1434,290 @@ else:
     }
   }
 
+  // ── Simulatore Python ──────────────────────────────────────────
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
   function runCode(n) {
     const code = document.getElementById('editor-'+n).value;
-    const output = document.getElementById('output-'+n);
-    output.classList.add('show');
-
-    // Simulate Python print() output
-    const lines = [];
-    const regex = /print\(([^)]+)\)/g;
-    let match;
-    while((match = regex.exec(code)) !== null) {
-      let args = match[1];
-      // Split by comma (rough parse)
-      let parts = args.split(',').map(p => p.trim());
-      let result = parts.map(p => {
-        p = p.trim();
-        // Variable substitution (find assignment lines)
-        const varNames = {};
-        const varRegex = /(\w+)\s*=\s*(?:"([^"]*)"|([\d]+))/g;
-        let vm;
-        while((vm = varRegex.exec(code)) !== null) {
-          varNames[vm[1]] = vm[2] !== undefined ? vm[2] : vm[3];
-        }
-        if(varNames[p] !== undefined) return varNames[p];
-        // String literal
-        if(p.startsWith('"') || p.startsWith("'")) return p.replace(/^['"]|['"]$/g, '');
-        // Number
-        if(!isNaN(p)) return p;
-        // Concatenation with +
-        if(p.includes('+')) {
-          return p.split('+').map(pp => {
-            pp = pp.trim();
-            if(varNames[pp]) return varNames[pp];
-            return pp.replace(/^['"]|['"]$/g,'');
-          }).join('');
-        }
-        return p;
-      }).join(' ');
-      lines.push(result);
+    const out = document.getElementById('output-'+n);
+    out.classList.add('show');
+    try {
+      const lines = simulatePython(code);
+      out.innerHTML = lines.length
+        ? lines.map(l => `<span>${escHtml(l)}</span>`).join('<br>')
+        : '<span style="color:#9D8FCC">Nessun output. Usa print() per vedere qualcosa!</span>';
+    } catch(e) {
+      out.innerHTML = `<span style="color:#F87171">⚠️ ${escHtml(e.message)}</span>`;
     }
-    output.innerHTML = lines.length ? lines.join('<br>') : '<span style="color:#9D8FCC">Nessun output. Usa print() per vedere qualcosa!</span>';
   }
+
+  function simulatePython(code) {
+    const output = [];
+    const vars = {};
+
+    function splitTop(str, sep) {
+      const parts=[]; let depth=0, cur='', inStr=false, strCh='';
+      for(let i=0;i<str.length;i++){
+        const ch=str[i];
+        if(!inStr && (ch==='"'||ch==="'")){ inStr=true; strCh=ch; cur+=ch; continue; }
+        if(inStr && ch===strCh && str[i-1]!=='\\'){ inStr=false; cur+=ch; continue; }
+        if(inStr){ cur+=ch; continue; }
+        if('([{'.includes(ch)) depth++;
+        else if(')]}'.includes(ch)) depth--;
+        if(ch===sep && depth===0){ parts.push(cur); cur=''; } else cur+=ch;
+      }
+      if(cur!=='') parts.push(cur);
+      return parts;
+    }
+
+    function resolveVal(expr) {
+      expr = expr.trim();
+      if(!expr) return '';
+      // f-string
+      if(expr.startsWith('f"')||expr.startsWith("f'")) {
+        let s=expr.slice(2,-1);
+        s=s.replace(/\{([^}]+)\}/g,(_,v)=>{ const r=resolveVal(v.trim()); return r!==undefined?r:v; });
+        return s;
+      }
+      // String
+      if((expr.startsWith('"')&&expr.endsWith('"'))||(expr.startsWith("'")&&expr.endsWith("'")))
+        return expr.slice(1,-1);
+      // Number
+      if(!isNaN(expr)&&expr!=='') return Number(expr);
+      // List
+      if(expr.startsWith('[')&&expr.endsWith(']')){
+        const inner=expr.slice(1,-1).trim();
+        if(!inner) return [];
+        return splitTop(inner,',').map(x=>resolveVal(x.trim()));
+      }
+      // len()
+      const lenM=expr.match(/^len\((.+)\)$/);
+      if(lenM){ const v=resolveVal(lenM[1]); return Array.isArray(v)?v.length:String(v).length; }
+      // range()
+      const rangeM=expr.match(/^range\((.+)\)$/);
+      if(rangeM){
+        const ps=rangeM[1].split(',').map(x=>Number(resolveVal(x.trim())));
+        const arr=[];
+        if(ps.length===1){for(let i=0;i<ps[0];i++)arr.push(i);}
+        else if(ps.length===2){for(let i=ps[0];i<ps[1];i++)arr.push(i);}
+        else{const st=ps[2];for(let i=ps[0];st>0?i<ps[1]:i>ps[1];i+=st)arr.push(i);}
+        return arr;
+      }
+      // Variable
+      if(vars[expr]!==undefined) return vars[expr];
+      // Arithmetic
+      const arM=expr.match(/^(.+?)\s*([\+\-\*\/\%])\s*(.+)$/);
+      if(arM){
+        const a=resolveVal(arM[1]),b=resolveVal(arM[3]),op=arM[2];
+        if(typeof a==='number'&&typeof b==='number'){
+          if(op==='+')return a+b; if(op==='-')return a-b;
+          if(op==='*')return a*b; if(op==='/')return a/b; if(op==='%')return a%b;
+        }
+        if(op==='+') return String(a)+String(b);
+      }
+      return expr;
+    }
+
+    function evalCond(cond) {
+      cond=cond.trim();
+      for(const op of['>=','<=','==','!=','>','<']){
+        const idx=cond.indexOf(op); if(idx===-1) continue;
+        const l=resolveVal(cond.slice(0,idx).trim()), r=resolveVal(cond.slice(idx+op.length).trim());
+        if(op==='>=')return l>=r; if(op==='<=')return l<=r; if(op==='==')return l==r;
+        if(op==='!=')return l!=r; if(op==='>')return l>r; if(op==='<')return l<r;
+      }
+      return Boolean(resolveVal(cond));
+    }
+
+    function evalPrint(argsStr) {
+      const parts=splitTop(argsStr,',');
+      return parts.map(p=>{ const v=resolveVal(p.trim()); return Array.isArray(v)?JSON.stringify(v).replace(/"/g,"'"):String(v); }).join(' ');
+    }
+
+    function collectBody(lines,parentIdx,parentIndent){
+      const body=[]; let j=parentIdx+1;
+      while(j<lines.length){
+        const l=lines[j]; const ind=l.length-l.trimStart().length;
+        if(l.trim()===''){ body.push(l); j++; continue; }
+        if(ind<=parentIndent) break;
+        body.push(l); j++;
+      }
+      return body;
+    }
+
+    function execLines(lines, depth) {
+      if(depth>30) return;
+      let i=0;
+      while(i<lines.length){
+        const raw=lines[i]; const line=raw.trimEnd();
+        const indent=line.length-line.trimStart().length;
+        const s=line.trim();
+        if(!s||s.startsWith('#')){ i++; continue; }
+
+        const printM=s.match(/^print\((.*)?\)$/);
+        const forM=s.match(/^for\s+(\w+)\s+in\s+(.+):$/);
+        const whileM=s.match(/^while\s+(.+):$/);
+        const defM=s.match(/^def\s+(\w+)\(([^)]*)\):$/);
+        const ifM=s.match(/^(if|elif)\s+(.+):$/);
+        const elseM=s.match(/^else:$/);
+        const appendM=s.match(/^(\w+)\.append\((.+)\)$/);
+        const assignM=s.match(/^(\w+)\s*(\+|-|\*|\/)?=\s*(.+)$/);
+        const callM=!printM&&s.match(/^(\w+)\((.*)?\)$/);
+
+        if(appendM){
+          const lst=vars[appendM[1]]; if(Array.isArray(lst)) lst.push(resolveVal(appendM[2]));
+          i++; continue;
+        }
+        if(printM){ output.push(printM[1]?evalPrint(printM[1]):''); i++; continue; }
+        if(forM){
+          const iterVar=forM[1], items=resolveVal(forM[2]);
+          const body=collectBody(lines,i,indent);
+          (Array.isArray(items)?items:[]).forEach(item=>{ vars[iterVar]=item; execLines(body,depth+1); });
+          i+=body.length+1; continue;
+        }
+        if(whileM){
+          const body=collectBody(lines,i,indent); let safety=0;
+          while(evalCond(whileM[1])&&safety++<100) execLines(body,depth+1);
+          i+=body.length+1; continue;
+        }
+        if(defM){
+          const body=collectBody(lines,i,indent);
+          vars['__fn_'+defM[1]]={params:defM[2].split(',').map(p=>p.trim()).filter(Boolean),body};
+          i+=body.length+1; continue;
+        }
+        if(ifM||elseM){
+          let j=i; const branches=[];
+          while(j<lines.length){
+            const bl=lines[j]; const bInd=bl.length-bl.trimStart().length; const bt=bl.trim();
+            if(j>i&&bInd<=indent&&bt&&!bt.startsWith('#')) break;
+            const bIf=bt.match(/^(if|elif)\s+(.+):$/); const bEl=bt.match(/^else:$/);
+            if((bIf||bEl)&&(j===i||bInd===indent)){
+              const body=collectBody(lines,j,bInd);
+              branches.push({cond:bIf?bIf[2]:null,body}); j+=body.length+1;
+            } else j++;
+          }
+          for(const br of branches){ if(!br.cond||evalCond(br.cond)){ execLines(br.body,depth+1); break; } }
+          i=j; continue;
+        }
+        if(callM){
+          const fn=vars['__fn_'+callM[1]];
+          if(fn){
+            const argVals=callM[2]?splitTop(callM[2],',').map(a=>resolveVal(a.trim())):[];
+            fn.params.forEach((p,idx)=>{ vars[p]=argVals[idx]; });
+            execLines(fn.body,depth+1);
+          }
+          i++; continue;
+        }
+        if(assignM&&!forM&&!whileM&&!defM){
+          const [,vn,op,ve]=assignM;
+          if(op){ const cur=vars[vn]||0,val=resolveVal(ve);
+            if(op==='+')vars[vn]=cur+val; else if(op==='-')vars[vn]=cur-val;
+            else if(op==='*')vars[vn]=cur*val; else if(op==='/')vars[vn]=cur/val;
+          } else vars[vn]=resolveVal(ve);
+          i++; continue;
+        }
+        i++;
+      }
+    }
+
+    execLines(code.split('\n'), 0);
+    return output;
+  }
+  // ── Fine Simulatore ──────────────────────────────────────────
 
   function completeLesson(n) {
     const xpMap = {1:50, 2:75, 3:75, 4:100, 5:100, 6:125, 7:125, 8:200};
     const gain = xpMap[n] || 50;
-
     if(!completedLessons.includes(n)) {
       completedLessons.push(n);
       xp += gain;
       saveProgress();
     }
-
     document.getElementById('total-xp').textContent = xp + ' XP';
     const pct = Math.round((completedLessons.length / 8) * 100);
     document.getElementById('progress-fill').style.width = pct + '%';
     document.getElementById('progress-pct').textContent = completedLessons.length + '/8 completate';
-
-    // Update card states
     updateCards();
+    updateBadges();
     showConfetti();
     closeLesson();
+    if(completedLessons.length === 8) setTimeout(showCourseComplete, 1800);
   }
 
   function updateCards() {
-    const cards = document.querySelectorAll('.lesson-card');
-    cards.forEach((card, i) => {
-      const n = i + 1;
-      card.className = 'lesson-card';
+    document.querySelectorAll('.lesson-card').forEach((card, i) => {
+      const n = i+1;
       if(completedLessons.includes(n)) {
-        card.className = 'lesson-card done';
-        card.onclick = () => openLesson(n);
-      } else if(n === 1 || completedLessons.includes(n-1)) {
-        card.className = 'lesson-card active';
-        card.onclick = () => openLesson(n);
+        card.className='lesson-card done'; card.onclick=()=>openLesson(n);
+      } else if(n===1||completedLessons.includes(n-1)) {
+        card.className='lesson-card active'; card.onclick=()=>openLesson(n);
       } else {
-        card.className = 'lesson-card locked';
-        card.onclick = showLocked;
+        card.className='lesson-card locked'; card.onclick=showLocked;
       }
     });
   }
 
+  function updateBadges() {
+    const done=completedLessons.length;
+    if(completedLessons.includes(1)) unlockBadge(1);
+    if(completedLessons.includes(2)) unlockBadge(2);
+    if(completedLessons.includes(4)) unlockBadge(3);
+    if(done>=4) unlockBadge(4);
+    if(completedLessons.includes(6)) unlockBadge(5);
+    if(completedLessons.includes(7)) unlockBadge(6);
+    if(done===8) { unlockBadge(7); unlockBadge(8); }
+  }
+
+  function unlockBadge(n) {
+    const el=document.getElementById('badge-'+n);
+    if(el) el.className='badge-card earned';
+  }
+
+  function showCourseComplete() {
+    const overlay=document.createElement('div');
+    overlay.style.cssText='position:fixed;inset:0;z-index:500;background:rgba(10,5,20,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;animation:slideUp 0.5s ease';
+    overlay.innerHTML=`
+      <div style="font-size:5rem;margin-bottom:20px">🎓</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:2.2rem;background:linear-gradient(135deg,#FCD34D,#F97316,#EC4899,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px">HAI COMPLETATO IL CORSO!</div>
+      <div style="font-size:1rem;color:#D8B4FE;font-weight:700;margin-bottom:8px">Sei ufficialmente un Programmatore Python! 🐍</div>
+      <div style="font-size:2rem;color:#FCD34D;font-weight:900;margin:16px 0">${xp} XP TOTALI ⭐</div>
+      <div style="font-size:2rem;margin-bottom:28px">🏆🎮🌟🚀🐍</div>
+      <button onclick="this.parentElement.remove()" style="background:linear-gradient(135deg,#7C3AED,#EC4899);color:white;font-family:'Fredoka One',cursive;font-size:1.2rem;padding:14px 40px;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(124,58,237,0.4)">🎉 Vai ai Badge!</button>
+    `;
+    document.body.appendChild(overlay);
+    showConfetti(); setTimeout(showConfetti,800); setTimeout(showConfetti,1600);
+  }
+
   function showConfetti() {
-    const wrap = document.getElementById('confetti');
-    wrap.innerHTML = '';
-    const colors = ['#FCD34D','#EC4899','#7C3AED','#10B981','#3B82F6','#F97316'];
-    for(let i=0; i<60; i++) {
-      const div = document.createElement('div');
-      div.className = 'confetti-piece';
-      div.style.cssText = `
-        left:${Math.random()*100}%;
-        background:${colors[Math.floor(Math.random()*colors.length)]};
-        width:${6+Math.random()*8}px;
-        height:${6+Math.random()*8}px;
-        border-radius:${Math.random()>0.5?'50%':'2px'};
-        animation-duration:${1.5+Math.random()*1.5}s;
-        animation-delay:${Math.random()*0.5}s;
-      `;
+    const wrap=document.getElementById('confetti');
+    wrap.innerHTML='';
+    const colors=['#FCD34D','#EC4899','#7C3AED','#10B981','#3B82F6','#F97316'];
+    for(let i=0;i<80;i++){
+      const div=document.createElement('div');
+      div.className='confetti-piece';
+      div.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>0.5?'50%':'2px'};animation-duration:${1.5+Math.random()*1.5}s;animation-delay:${Math.random()*0.5}s;`;
       wrap.appendChild(div);
     }
     wrap.classList.add('show');
-    setTimeout(() => { wrap.classList.remove('show'); wrap.innerHTML=''; }, 3000);
+    setTimeout(()=>{ wrap.classList.remove('show'); wrap.innerHTML=''; },3000);
   }
 
-  // Keyboard close
-  document.addEventListener('keydown', e => { if(e.key==='Escape') closeLesson(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeLesson(); });
 
-  // Init — ripristina UI dallo stato salvato
   function initUI() {
     document.getElementById('total-xp').textContent = xp + ' XP';
-    const pct = Math.round((completedLessons.length / 8) * 100);
-    document.getElementById('progress-fill').style.width = pct + '%';
-    document.getElementById('progress-pct').textContent = completedLessons.length + '/8 completate';
+    const pct=Math.round((completedLessons.length/8)*100);
+    document.getElementById('progress-fill').style.width=pct+'%';
+    document.getElementById('progress-pct').textContent=completedLessons.length+'/8 completate';
     updateCards();
+    updateBadges();
   }
   initUI();
 
-  // Registra Service Worker per PWA offline
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    });
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',()=>{ navigator.serviceWorker.register('/sw.js').catch(()=>{}); });
   }
 </script>
 </body>
