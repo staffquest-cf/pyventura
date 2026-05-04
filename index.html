@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PyVentura – Impara Python!</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0F0A1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PyVentura">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7C3AED;
+    --purple-light: #A78BFA;
+    --yellow: #FCD34D;
+    --yellow-dark: #F59E0B;
+    --green: #10B981;
+    --pink: #EC4899;
+    --blue: #3B82F6;
+    --orange: #F97316;
+    --bg: #0F0A1E;
+    --card: #1A1035;
+    --card2: #211447;
+    --text: #F5F3FF;
+    --text-muted: #9D8FCC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* STARS BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 60%, white 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 30%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 80%, white 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 70% 20%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 50%, white 0%, transparent 100%),
+      radial-gradient(2px 2px at 15% 85%, #A78BFA 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 75%, #FCD34D 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 10%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 95%, white 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 10, 30, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(167,139,250,0.15);
+  }
+
+  .logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--yellow);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon { font-size: 2rem; animation: spin 4s linear infinite; display: inline-block; }
+  @keyframes spin { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+
+  .nav-xp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card2);
+    border: 2px solid var(--purple-light);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .xp-star { color: var(--yellow); font-size: 1.1rem; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 80px 20px 60px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    border-radius: 50px;
+    padding: 6px 20px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #FCD34D, #F97316, #EC4899, #A78BFA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: #1a0a00;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    padding: 16px 40px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(249,115,22,0.4);
+  }
+  .hero-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 40px rgba(249,115,22,0.5); }
+
+  .hero-snake {
+    font-size: 3rem;
+    animation: float 3s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  /* STATS BAND */
+  .stats-band {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 20px 20px 50px;
+  }
+  .stat-pill {
+    background: var(--card);
+    border: 2px solid rgba(167,139,250,0.3);
+    border-radius: 50px;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .stat-pill span:first-child { font-size: 1.2rem; }
+
+  /* SECTION TITLE */
+  .section-title {
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* PERCORSO / LESSONS */
+  .lessons-container {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  .lesson-path-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--purple), var(--pink), var(--blue));
+    transform: translateX(-50%);
+    border-radius: 10px;
+    opacity: 0.3;
+    z-index: 0;
+  }
+
+  .lesson-card {
+    position: relative;
+    z-index: 1;
+    background: var(--card);
+    border: 2px solid transparent;
+    border-radius: 20px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    overflow: hidden;
+  }
+  .lesson-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .lesson-card:hover { transform: translateX(6px); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+
+  .lesson-card.done { border-color: var(--green); }
+  .lesson-card.done::before { background: linear-gradient(135deg, rgba(16,185,129,0.05), transparent); opacity: 1; }
+
+  .lesson-card.active { border-color: var(--yellow); box-shadow: 0 0 30px rgba(252,211,77,0.2); }
+  .lesson-card.active::before { background: linear-gradient(135deg, rgba(252,211,77,0.07), transparent); opacity: 1; }
+
+  .lesson-card.locked { opacity: 0.5; cursor: not-allowed; }
+
+  .lesson-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .lesson-info h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+  .lesson-info p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .lesson-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .lesson-xp {
+    background: rgba(252,211,77,0.15);
+    color: var(--yellow);
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .lesson-status {
+    font-size: 1.3rem;
+  }
+  .stars-row { display: flex; gap: 2px; font-size: 0.9rem; }
+
+  /* LEZIONE APERTA */
+  .lesson-detail {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(10,5,20,0.95);
+    backdrop-filter: blur(10px);
+    overflow-y: auto;
+    padding: 40px 20px;
+    animation: slideUp 0.35s ease;
+  }
+  @keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .lesson-detail.open { display: block; }
+
+  .detail-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .detail-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  .close-btn {
+    background: var(--card2);
+    border: 2px solid rgba(167,139,250,0.3);
+    color: var(--text);
+    font-size: 1.5rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .close-btn:hover { background: var(--purple); }
+
+  .detail-top h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    line-height: 1.2;
+  }
+
+  .concept-box {
+    background: var(--card);
+    border-left: 4px solid var(--purple-light);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #D8B4FE;
+    font-weight: 600;
+  }
+  .concept-box strong { color: var(--yellow); }
+
+  .code-block {
+    background: #0D0B1A;
+    border: 2px solid rgba(167,139,250,0.2);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    position: relative;
+    overflow: auto;
+  }
+  .code-block .comment { color: #6B7280; }
+  .code-block .keyword { color: #F472B6; font-weight: bold; }
+  .code-block .string { color: #34D399; }
+  .code-block .number { color: #FCD34D; }
+  .code-block .func { color: #60A5FA; }
+  .code-block .output { color: #A3E635; }
+  .code-label {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .quiz-section { margin-bottom: 30px; }
+  .quiz-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quiz-q {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .quiz-opt {
+    background: var(--card2);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .quiz-opt:hover { border-color: var(--purple-light); background: rgba(124,58,237,0.15); }
+  .quiz-opt.correct { border-color: var(--green); background: rgba(16,185,129,0.15); color: var(--green); }
+  .quiz-opt.wrong { border-color: var(--pink); background: rgba(236,72,153,0.15); color: var(--pink); }
+  .quiz-feedback { display: none; margin-top: 10px; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(16,185,129,0.15); color: var(--green); }
+  .quiz-feedback.no { background: rgba(236,72,153,0.15); color: var(--pink); }
+
+  .try-editor {
+    background: var(--card);
+    border: 2px solid rgba(167,139,250,0.25);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 30px;
+  }
+  .try-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .try-editor textarea {
+    width: 100%;
+    background: #0D0B1A;
+    border: 2px solid rgba(167,139,250,0.2);
+    border-radius: 10px;
+    color: #E9D5FF;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    padding: 14px;
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .try-editor textarea:focus { border-color: var(--purple-light); }
+
+  .run-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--green), #059669);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.2s;
+  }
+  .run-btn:hover { transform: scale(1.05); }
+
+  .output-area {
+    margin-top: 12px;
+    background: #050310;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    min-height: 44px;
+    color: #A3E635;
+    display: none;
+    border: 1px solid rgba(163,230,53,0.2);
+  }
+  .output-area.show { display: block; }
+
+  .complete-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    padding: 16px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(124,58,237,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .complete-btn:hover { transform: scale(1.02); box-shadow: 0 12px 40px rgba(124,58,237,0.5); }
+
+  /* ACHIEVEMENTS */
+  .achievements-section {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+  .badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 16px;
+  }
+  .badge-card {
+    background: var(--card);
+    border: 2px solid rgba(167,139,250,0.2);
+    border-radius: 16px;
+    padding: 20px 10px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .badge-card:hover { transform: translateY(-4px); border-color: var(--purple-light); }
+  .badge-card.earned { border-color: var(--yellow); background: rgba(252,211,77,0.05); }
+  .badge-card.locked-badge { opacity: 0.35; filter: grayscale(0.8); }
+  .badge-emoji { font-size: 2.5rem; margin-bottom: 8px; display: block; }
+  .badge-name { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); line-height: 1.3; }
+  .badge-card.earned .badge-name { color: var(--yellow); }
+
+  /* CONFETTI (CSS) */
+  .confetti-wrap {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    pointer-events: none;
+  }
+  .confetti-wrap.show { display: block; }
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+  }
+  .progress-bar-wrap {
+    background: var(--card);
+    border-radius: 50px;
+    height: 14px;
+    overflow: hidden;
+    border: 2px solid rgba(167,139,250,0.2);
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    transition: width 0.6s ease;
+    width: 20%;
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 14px 20px; }
+    .lesson-card { grid-template-columns: 54px 1fr; }
+    .lesson-meta { display: none; }
+    h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="logo-icon">🐍</span> PyVentura
+  </div>
+  <div class="nav-xp">
+    <span class="xp-star">⭐</span>
+    <span id="total-xp">50 XP</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🚀 Corso per Ragazzi 10–13 anni</div>
+  <h1>Diventa un<br>Mago del Codice!</h1>
+  <p class="hero-sub">Impara Python giocando, risolvi missioni e guadagna stelle. Il tuo avatar cresce con te! ✨</p>
+  <a class="hero-btn" onclick="openLesson(1)">
+    <span>▶ Inizia la Missione</span>
+    <span class="hero-snake">🐍</span>
+  </a>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat-pill"><span>📚</span><span>8 Lezioni</span></div>
+  <div class="stat-pill"><span>🎮</span><span>Quiz Interattivi</span></div>
+  <div class="stat-pill"><span>🏆</span><span>Badge da Sbloccare</span></div>
+  <div class="stat-pill"><span>⚡</span><span>Nessun Login</span></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="progress-label">
+    <span>Progresso del corso</span>
+    <span id="progress-pct">1/8 completate</span>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-fill"></div>
+  </div>
+</div>
+
+<!-- LESSONS -->
+<p class="section-title">🗺️ Il Tuo Percorso</p>
+<p class="section-sub">Sblocca ogni lezione completando quella precedente</p>
+
+<div class="lessons-container">
+  <div class="lesson-path-line"></div>
+
+  <!-- LESSON 1 -->
+  <div class="lesson-card done" onclick="openLesson(1)">
+    <div class="lesson-icon" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">🐍</div>
+    <div class="lesson-info">
+      <h3>Ciao, Python!</h3>
+      <p>Il tuo primo programma. Fai parlare il computer!</p>
+    </div>
+    <div class="lesson-meta">
+      <div class="lesson-xp">+50 XP</div>
+      <div class="stars-row">⭐⭐⭐</div>
+    </div>
+  </div>
+
+  <!-- LESSON 2 -->
+  <div class="lesson-card active" onclick="openLesson(2)">
+    <div class="lesson-icon" style="background:linear-gradient(135deg,#F59E0B,#FCD34D)">📦</div>
+    <div class="lesson-info">
+      <h3>Le Variabili Magiche</h3>
+      <p>Conserva informazioni in scatole invisibili!</p>
+    </div>
+    <div class="lesson-meta">
+      <div class="lesson-xp">+75 XP</div>
+      <div class="stars-row">⭐☆☆</div>
+    </div>
+  </div>
+
+  <!-- LESSON 3 -->
+  <div class="lesson-card locked" onclick="showLocked()">
+    <div class="lesson-icon" style="background:linear-gradient(135deg,#EC4899,#F97316)">🔢</div>
+    <div class="lesson-info">
+      <h3>Numeri e Calcoli</h3>
+      <p>Usa Python come una super-calcolatrice!</p>
+    </div>
+    <div class="lesson-meta">
+      <div class="lesson-xp">+75 XP</div>
+      <div class="lesson-status">🔒</div>
+    </div>
+  </div>
+
+  <!-- LESSON 4 -->
+  <div class="lesson-card locked" onclick="showLocked()">
+    <div class="lesson-icon" style="background:linear-gradient(135deg,#10B981,#3B82F6)">❓</div>
+    <div class="lesson-info">
+      <h3>Se… Allora… Altrimenti!</h3>
+      <p>Insegna al computer a prendere decisioni.</p>
+    </div>
+    <div class="lesson-meta">
+      <div class="lesson-xp">+100 XP</div>
+      <div class="lesson-status">🔒</div>
+    </div>
+  </div>
+
+  <!-- LESSON 5 -->
+  <div class="lesson-card locked" onclick="showLocked()">
+    <div class="lesson-icon" style="background:linear-gradient(135deg,#3B82F6,#7C3AED)">🔄</div>
+    <div class="lesson-info">
+      <h3>I Loop: Ripeti All'Infinito!</h3>
+      <p>Fai fare al computer le cose ripetitive al posto tuo.</p>
+    </div>
+    <div class="lesson-meta">
+      <div class="lesson-xp">+100 XP</div>
+      <div class="lesson-status">🔒</div>
+    </div>
+  </div>
+
+  <!-- LESSON 6 -->
+  <div class="lesson-card locked" onclick="showLocked()">
+    <div class="lesson-icon" style="background:linear-gradient(135deg,#EC4899,#A78BFA)">🎁</div>
+    <div class="lesson-info">
+      <h3>Le Funzioni: Poteri Speciali</h3>
+      <p>Crea i tuoi blocchi di codice riutilizzabili!</p>
+    </div>
+    <div class="lesson-meta">
+      <div class="lesson-xp">+125 XP</div>
+      <div class="lesson-status">🔒</div>
+    </div>
+  </div>
+
+  <!-- LESSON 7 -->
+  <div class="lesson-card locked" onclick="showLocked()">
+    <div class="lesson-icon" style="background:linear-gradient(135deg,#F97316,#FCD34D)">📋</div>
+    <div class="lesson-info">
+      <h3>Le Liste: Collezioni di Oggetti</h3>
+      <p>Gestisci tanti dati insieme come un pro!</p>
+    </div>
+    <div class="lesson-meta">
+      <div class="lesson-xp">+125 XP</div>
+      <div class="lesson-status">🔒</div>
+    </div>
+  </div>
+
+  <!-- LESSON 8 -->
+  <div class="lesson-card locked" onclick="showLocked()">
+    <div class="lesson-icon" style="background:linear-gradient(135deg,#7C3AED,#EC4899,#F97316)">🎮</div>
+    <div class="lesson-info">
+      <h3>Progetto Finale: Il Tuo Gioco!</h3>
+      <p>Metti insieme tutto e crea il tuo primo videogioco testuale!</p>
+    </div>
+    <div class="lesson-meta">
+      <div class="lesson-xp">+200 XP</div>
+      <div class="lesson-status">🔒</div>
+    </div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<p class="section-title">🏆 I Tuoi Badge</p>
+<p class="section-sub">Completa le missioni per sbloccare premi esclusivi</p>
+<div class="achievements-section">
+  <div class="badges-grid">
+    <div class="badge-card earned">
+      <span class="badge-emoji">🐣</span>
+      <div class="badge-name">Primo Passo</div>
+    </div>
+    <div class="badge-card locked-badge">
+      <span class="badge-emoji">⚡</span>
+      <div class="badge-name">Velocista</div>
+    </div>
+    <div class="badge-card locked-badge">
+      <span class="badge-emoji">🧠</span>
+      <div class="badge-name">Genio della Logica</div>
+    </div>
+    <div class="badge-card locked-badge">
+      <span class="badge-emoji">🔥</span>
+      <div class="badge-name">3 Giorni di Fila</div>
+    </div>
+    <div class="badge-card locked-badge">
+      <span class="badge-emoji">🎩</span>
+      <div class="badge-name">Mago del Codice</div>
+    </div>
+    <div class="badge-card locked-badge">
+      <span class="badge-emoji">🌟</span>
+      <div class="badge-name">Stelle Perfette</div>
+    </div>
+    <div class="badge-card locked-badge">
+      <span class="badge-emoji">🚀</span>
+      <div class="badge-name">Corso Completato</div>
+    </div>
+    <div class="badge-card locked-badge">
+      <span class="badge-emoji">🐍</span>
+      <div class="badge-name">Domatore di Serpenti</div>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON DETAIL MODALS -->
+<!-- LESSON 1 -->
+<div class="lesson-detail" id="lesson-1">
+  <div class="detail-inner">
+    <div class="detail-top">
+      <button class="close-btn" onclick="closeLesson()">✕</button>
+      <div>
+        <div style="font-size:0.85rem;color:var(--text-muted);font-weight:800;margin-bottom:4px">LEZIONE 1 · 🐍</div>
+        <h2>Ciao, Python!</h2>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      🎯 <strong>Cosa imparerai:</strong> come far scrivere qualcosa al computer. In Python si usa il comando <strong>print()</strong> — è come dire al computer "scrivi questo!"
+    </div>
+
+    <div class="code-block">
+      <span class="code-label">Python</span>
+      <span class="comment"># Il mio primo programma Python!</span><br>
+      <span class="keyword">print</span>(<span class="string">"Ciao, Mondo!"</span>)<br>
+      <span class="keyword">print</span>(<span class="string">"Mi chiamo Leonardo"</span>)<br>
+      <span class="keyword">print</span>(<span class="string">"Sto imparando Python! 🚀"</span>)<br>
+      <br>
+      <span class="comment"># Output:</span><br>
+      <span class="output">Ciao, Mondo!</span><br>
+      <span class="output">Mi chiamo Leonardo</span><br>
+      <span class="output">Sto imparando Python! 🚀</span>
+    </div>
+
+    <div class="concept-box">
+      💡 <strong>Ricorda:</strong> Il testo va sempre tra <strong>"virgolette"</strong>. Senza di esse Python non capisce che è una parola e si arrabbia! 😤
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-section">
+      <div class="quiz-title">🧩 Mini Quiz</div>
+      <div class="quiz-q">
+        Quale codice fa scrivere <strong>"Ciao!"</strong> sullo schermo?
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-1')">📌 write("Ciao!")</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, true, 'feedback-1')">📌 print("Ciao!")</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-1')">📌 show "Ciao!"</div>
+        </div>
+        <div class="quiz-feedback" id="feedback-1"></div>
+      </div>
+    </div>
+
+    <!-- EDITOR -->
+    <div class="try-editor">
+      <div class="try-title">✏️ Prova Tu!</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;font-weight:600">Scrivi il tuo nome dopo "Ciao" e premi Esegui!</p>
+      <textarea id="editor-1">print("Ciao, [scrivi il tuo nome]!")</textarea>
+      <button class="run-btn" onclick="runCode(1)">▶ Esegui il Codice</button>
+      <div class="output-area" id="output-1"></div>
+    </div>
+
+    <button class="complete-btn" onclick="completeLesson(1)">
+      ✅ Missione Completata! +50 XP
+    </button>
+  </div>
+</div>
+
+<!-- LESSON 2 -->
+<div class="lesson-detail" id="lesson-2">
+  <div class="detail-inner">
+    <div class="detail-top">
+      <button class="close-btn" onclick="closeLesson()">✕</button>
+      <div>
+        <div style="font-size:0.85rem;color:var(--text-muted);font-weight:800;margin-bottom:4px">LEZIONE 2 · 📦</div>
+        <h2>Le Variabili Magiche</h2>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      🎯 <strong>Cosa imparerai:</strong> le <strong>variabili</strong> sono come scatole magiche con un'etichetta. Dentro puoi mettere testo, numeri, qualsiasi cosa. E puoi usarle quando vuoi!
+    </div>
+
+    <div class="code-block">
+      <span class="code-label">Python</span>
+      <span class="comment"># Creo delle variabili (scatole magiche!)</span><br>
+      nome = <span class="string">"Sofia"</span><br>
+      eta = <span class="number">11</span><br>
+      animale_preferito = <span class="string">"gatto"</span><br>
+      <br>
+      <span class="comment"># Uso le variabili in print()</span><br>
+      <span class="keyword">print</span>(<span class="string">"Mi chiamo"</span>, nome)<br>
+      <span class="keyword">print</span>(<span class="string">"Ho"</span>, eta, <span class="string">"anni"</span>)<br>
+      <span class="keyword">print</span>(<span class="string">"Amo i"</span>, animale_preferito + <span class="string">"i!"</span>)<br>
+      <br>
+      <span class="output">Mi chiamo Sofia</span><br>
+      <span class="output">Ho 11 anni</span><br>
+      <span class="output">Amo i gattoi!</span>
+    </div>
+
+    <div class="concept-box">
+      💡 <strong>Trucco:</strong> Per unire due testi usa il <strong>+</strong> — si chiama "concatenazione". È come incollare due foglietti insieme! 🖇️<br><br>
+      ⚠️ <strong>Attenzione:</strong> Il nome della variabile non ha mai spazi! Usa <em>animale_preferito</em> non <em>animale preferito</em>.
+    </div>
+
+    <div class="quiz-section">
+      <div class="quiz-title">🧩 Mini Quiz</div>
+      <div class="quiz-q">
+        Cosa contiene la variabile <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">eta = 11</code>?
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-2')">📌 La parola "eta"</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, true, 'feedback-2')">📌 Il numero 11</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-2')">📌 Niente, è vuota</div>
+        </div>
+        <div class="quiz-feedback" id="feedback-2"></div>
+      </div>
+    </div>
+
+    <div class="try-editor">
+      <div class="try-title">✏️ Crea il Tuo Profilo!</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;font-weight:600">Modifica le variabili con i tuoi dati veri e premi Esegui!</p>
+      <textarea id="editor-2">nome = "TuoNome"
+eta = 11
+citta = "TuaCitta"
+
+print("Ciao! Mi chiamo", nome)
+print("Ho", eta, "anni")
+print("Abito a", citta)</textarea>
+      <button class="run-btn" onclick="runCode(2)">▶ Esegui il Codice</button>
+      <div class="output-area" id="output-2"></div>
+    </div>
+
+    <button class="complete-btn" onclick="completeLesson(2)">
+      ✅ Missione Completata! +75 XP
+    </button>
+  </div>
+</div>
+
+<!-- LESSON 3 -->
+<div class="lesson-detail" id="lesson-3">
+  <div class="detail-inner">
+    <div class="detail-top">
+      <button class="close-btn" onclick="closeLesson()">✕</button>
+      <div>
+        <div style="font-size:0.85rem;color:var(--text-muted);font-weight:800;margin-bottom:4px">LEZIONE 3 · 🔢</div>
+        <h2>Numeri e Calcoli</h2>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      🎯 <strong>Cosa imparerai:</strong> Python è una <strong>super-calcolatrice</strong>! Sa fare addizioni, sottrazioni, moltiplicazioni e divisioni. Ma anche cose più fighe come il <strong>resto della divisione</strong> e le <strong>potenze</strong>!
+    </div>
+
+    <div class="code-block">
+      <span class="code-label">Python</span>
+      <span class="comment"># Le operazioni di base</span><br>
+      <span class="keyword">print</span>(<span class="number">10</span> + <span class="number">5</span>)   <span class="comment">  # Addizione → 15</span><br>
+      <span class="keyword">print</span>(<span class="number">10</span> - <span class="number">3</span>)   <span class="comment">  # Sottrazione → 7</span><br>
+      <span class="keyword">print</span>(<span class="number">4</span> * <span class="number">6</span>)    <span class="comment">  # Moltiplicazione → 24</span><br>
+      <span class="keyword">print</span>(<span class="number">20</span> / <span class="number">4</span>)   <span class="comment">  # Divisione → 5.0</span><br>
+      <span class="keyword">print</span>(<span class="number">10</span> % <span class="number">3</span>)   <span class="comment">  # Resto → 1</span><br>
+      <span class="keyword">print</span>(<span class="number">2</span> ** <span class="number">8</span>)   <span class="comment">  # Potenza → 256</span><br>
+      <br>
+      <span class="comment"># Con le variabili è ancora più figo!</span><br>
+      prezzo = <span class="number">8</span><br>
+      quantita = <span class="number">3</span><br>
+      totale = prezzo * quantita<br>
+      <span class="keyword">print</span>(<span class="string">"Totale da pagare: €"</span>, totale)<br>
+      <br>
+      <span class="output">15</span><br>
+      <span class="output">7</span><br>
+      <span class="output">24</span><br>
+      <span class="output">5.0</span><br>
+      <span class="output">1</span><br>
+      <span class="output">256</span><br>
+      <span class="output">Totale da pagare: € 24</span>
+    </div>
+
+    <div class="concept-box">
+      💡 <strong>Il % (modulo)</strong> dà il <em>resto</em> della divisione. Utile per capire se un numero è pari o dispari:<br><br>
+      <code style="background:#0D0B1A;padding:4px 10px;border-radius:6px;color:#FCD34D">7 % 2 = 1</code> → dispari &nbsp;&nbsp;
+      <code style="background:#0D0B1A;padding:4px 10px;border-radius:6px;color:#FCD34D">8 % 2 = 0</code> → pari 🎯
+    </div>
+
+    <div class="quiz-section">
+      <div class="quiz-title">🧩 Mini Quiz</div>
+      <div class="quiz-q">
+        Quanto fa <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">2 ** 3</code> in Python?
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-3')">📌 6 (2×3)</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-3')">📌 5 (2+3)</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, true, 'feedback-3')">📌 8 (2³ = 2×2×2)</div>
+        </div>
+        <div class="quiz-feedback" id="feedback-3"></div>
+      </div>
+    </div>
+
+    <div class="try-editor">
+      <div class="try-title">✏️ Calcola il Tuo Budget!</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;font-weight:600">Cambia i numeri e scopri quanto spendi per la merenda della settimana!</p>
+      <textarea id="editor-3">prezzo_merenda = 2
+giorni = 5
+totale = prezzo_merenda * giorni
+
+print("Spendo", totale, "euro a settimana")
+print("Al mese spendo", totale * 4, "euro")</textarea>
+      <button class="run-btn" onclick="runCode(3)">▶ Esegui il Codice</button>
+      <div class="output-area" id="output-3"></div>
+    </div>
+
+    <button class="complete-btn" onclick="completeLesson(3)">
+      ✅ Missione Completata! +75 XP
+    </button>
+  </div>
+</div>
+
+<!-- LESSON 4 -->
+<div class="lesson-detail" id="lesson-4">
+  <div class="detail-inner">
+    <div class="detail-top">
+      <button class="close-btn" onclick="closeLesson()">✕</button>
+      <div>
+        <div style="font-size:0.85rem;color:var(--text-muted);font-weight:800;margin-bottom:4px">LEZIONE 4 · ❓</div>
+        <h2>Se… Allora… Altrimenti!</h2>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      🎯 <strong>Cosa imparerai:</strong> con <strong>if / elif / else</strong> puoi far prendere decisioni al computer. È come un bivio su una strada: "se è vero vai a destra, altrimenti vai a sinistra!"
+    </div>
+
+    <div class="code-block">
+      <span class="code-label">Python</span>
+      <span class="comment"># Il computer decide in base al voto!</span><br>
+      voto = <span class="number">8</span><br><br>
+      <span class="keyword">if</span> voto >= <span class="number">9</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"🌟 Ottimo! Sei un genio!"</span>)<br>
+      <span class="keyword">elif</span> voto >= <span class="number">6</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"👍 Bene! Continua così!"</span>)<br>
+      <span class="keyword">else</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"📚 Studia un po' di più!"</span>)<br>
+      <br>
+      <span class="output">👍 Bene! Continua così!</span>
+    </div>
+
+    <div class="concept-box">
+      💡 <strong>Attenzione ai due punti :</strong> dopo <em>if</em>, <em>elif</em> ed <em>else</em> ci vogliono sempre! E il codice dentro va <strong>indentato</strong> (4 spazi o un Tab). Python è preciso come un orologio svizzero ⌚
+    </div>
+
+    <div class="quiz-section">
+      <div class="quiz-title">🧩 Mini Quiz</div>
+      <div class="quiz-q">
+        Con <code style="background:#0D0B1A;padding:2px 6px;border-radius:4px;color:#FCD34D">voto = 5</code>, cosa stampa il codice qui sopra?
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-4')">📌 🌟 Ottimo! Sei un genio!</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, false, 'feedback-4')">📌 👍 Bene! Continua così!</div>
+          <div class="quiz-opt" onclick="checkQuiz(this, true, 'feedback-4')">📌 📚 Studia un po' di più!</div>
+        </div>
+        <div class="quiz-feedback" id="feedback-4"></div>
+      </div>
+    </div>
+
+    <div class="try-editor">
+      <div class="try-title">✏️ Il Semaforo Magico!</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;font-weight:600">Cambia il colore e vedi cosa succede!</p>
+      <textarea id="editor-4">colore = "verde"
+
+if colore == "verde":
+    print("🟢 VIA! Puoi passare!")
+elif colore == "giallo":
+    print("🟡 ATTENZIONE! Rallenta!")
+else:
+    print("🔴 STOP! Fermati!")</textarea>
+      <button class="run-btn" onclick="runCode(4)">▶ Esegui il Codice</button>
+      <div class="output-area" id="output-4"></div>
+    </div>
+
+    <button class="complete-btn" onclick="completeLesson(4)">
+      ✅ Missione Completata! +100 XP
+    </button>
+  </div>
+</div>
+
+<!-- CONFETTI -->
+<div class="confetti-wrap" id="confetti"></div>
+
+<script>
+  // STATE — carica da localStorage se esiste, altrimenti defaults
+  let xp = parseInt(localStorage.getItem('pyv_xp')) || 0;
+  let completedLessons = JSON.parse(localStorage.getItem('pyv_done') || '[]');
+
+  // Primo avvio: la L1 è sempre disponibile (non completata, solo sbloccata)
+  // ma non la marchiamo come "done" finché non clicca Completa
+
+  function saveProgress() {
+    try {
+      localStorage.setItem('pyv_xp', xp);
+      localStorage.setItem('pyv_done', JSON.stringify(completedLessons));
+    } catch(e) { console.warn('localStorage non disponibile'); }
+  }
+
+  function openLesson(n) {
+    const el = document.getElementById('lesson-'+n);
+    if(el) { el.classList.add('open'); document.body.style.overflow='hidden'; }
+  }
+
+  function closeLesson() {
+    document.querySelectorAll('.lesson-detail').forEach(el => el.classList.remove('open'));
+    document.body.style.overflow='';
+  }
+
+  function showLocked() {
+    const tip = document.createElement('div');
+    tip.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#1A1035;border:2px solid #7C3AED;border-radius:50px;padding:12px 28px;font-weight:800;z-index:999;font-size:0.95rem;box-shadow:0 8px 30px rgba(0,0,0,0.5)';
+    tip.innerHTML = '🔒 Completa prima la lezione precedente!';
+    document.body.appendChild(tip);
+    setTimeout(() => tip.remove(), 2500);
+  }
+
+  function checkQuiz(el, correct, feedbackId) {
+    const siblings = el.parentElement.querySelectorAll('.quiz-opt');
+    siblings.forEach(s => { s.onclick = null; s.style.cursor='default'; });
+    const fb = document.getElementById(feedbackId);
+    if(correct) {
+      el.classList.add('correct');
+      fb.textContent = '🎉 Bravo! Risposta esatta!';
+      fb.className = 'quiz-feedback show ok';
+    } else {
+      el.classList.add('wrong');
+      fb.textContent = '❌ Non proprio... riprova a leggere la spiegazione!';
+      fb.className = 'quiz-feedback show no';
+    }
+  }
+
+  function runCode(n) {
+    const code = document.getElementById('editor-'+n).value;
+    const output = document.getElementById('output-'+n);
+    output.classList.add('show');
+
+    // Simulate Python print() output
+    const lines = [];
+    const regex = /print\(([^)]+)\)/g;
+    let match;
+    while((match = regex.exec(code)) !== null) {
+      let args = match[1];
+      // Split by comma (rough parse)
+      let parts = args.split(',').map(p => p.trim());
+      let result = parts.map(p => {
+        p = p.trim();
+        // Variable substitution (find assignment lines)
+        const varNames = {};
+        const varRegex = /(\w+)\s*=\s*(?:"([^"]*)"|([\d]+))/g;
+        let vm;
+        while((vm = varRegex.exec(code)) !== null) {
+          varNames[vm[1]] = vm[2] !== undefined ? vm[2] : vm[3];
+        }
+        if(varNames[p] !== undefined) return varNames[p];
+        // String literal
+        if(p.startsWith('"') || p.startsWith("'")) return p.replace(/^['"]|['"]$/g, '');
+        // Number
+        if(!isNaN(p)) return p;
+        // Concatenation with +
+        if(p.includes('+')) {
+          return p.split('+').map(pp => {
+            pp = pp.trim();
+            if(varNames[pp]) return varNames[pp];
+            return pp.replace(/^['"]|['"]$/g,'');
+          }).join('');
+        }
+        return p;
+      }).join(' ');
+      lines.push(result);
+    }
+    output.innerHTML = lines.length ? lines.join('<br>') : '<span style="color:#9D8FCC">Nessun output. Usa print() per vedere qualcosa!</span>';
+  }
+
+  function completeLesson(n) {
+    const xpMap = {1:50, 2:75, 3:75, 4:100, 5:100, 6:125, 7:125, 8:200};
+    const gain = xpMap[n] || 50;
+
+    if(!completedLessons.includes(n)) {
+      completedLessons.push(n);
+      xp += gain;
+      saveProgress();
+    }
+
+    document.getElementById('total-xp').textContent = xp + ' XP';
+    const pct = Math.round((completedLessons.length / 8) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = completedLessons.length + '/8 completate';
+
+    // Update card states
+    updateCards();
+    showConfetti();
+    closeLesson();
+  }
+
+  function updateCards() {
+    const cards = document.querySelectorAll('.lesson-card');
+    cards.forEach((card, i) => {
+      const n = i + 1;
+      card.className = 'lesson-card';
+      if(completedLessons.includes(n)) {
+        card.className = 'lesson-card done';
+        card.onclick = () => openLesson(n);
+      } else if(n === 1 || completedLessons.includes(n-1)) {
+        card.className = 'lesson-card active';
+        card.onclick = () => openLesson(n);
+      } else {
+        card.className = 'lesson-card locked';
+        card.onclick = showLocked;
+      }
+    });
+  }
+
+  function showConfetti() {
+    const wrap = document.getElementById('confetti');
+    wrap.innerHTML = '';
+    const colors = ['#FCD34D','#EC4899','#7C3AED','#10B981','#3B82F6','#F97316'];
+    for(let i=0; i<60; i++) {
+      const div = document.createElement('div');
+      div.className = 'confetti-piece';
+      div.style.cssText = `
+        left:${Math.random()*100}%;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        width:${6+Math.random()*8}px;
+        height:${6+Math.random()*8}px;
+        border-radius:${Math.random()>0.5?'50%':'2px'};
+        animation-duration:${1.5+Math.random()*1.5}s;
+        animation-delay:${Math.random()*0.5}s;
+      `;
+      wrap.appendChild(div);
+    }
+    wrap.classList.add('show');
+    setTimeout(() => { wrap.classList.remove('show'); wrap.innerHTML=''; }, 3000);
+  }
+
+  // Keyboard close
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeLesson(); });
+
+  // Init — ripristina UI dallo stato salvato
+  function initUI() {
+    document.getElementById('total-xp').textContent = xp + ' XP';
+    const pct = Math.round((completedLessons.length / 8) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = completedLessons.length + '/8 completate';
+    updateCards();
+  }
+  initUI();
+
+  // Registra Service Worker per PWA offline
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
